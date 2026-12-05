@@ -699,7 +699,7 @@ its own short-lived UpCloud worker VM, billed only while it runs.
 |---|---|
 | **Talks to** | `https://kube-shim.brawer.ch`, with the bearer token read from `kube-shim/`'s state (`terraform_remote_state`, no secrets file) |
 | **State** | Local (`kube-shim-jobs/terraform.tfstate`, gitignored) — contains the S3 credentials in plain text |
-| **Jobs** | `osmdiffs-weekly`: Thursdays 10:35 UTC, 6 CPU / 8 GB, 250 GB MaxIOPS scratch, `ghcr.io/brawer/osmdiffs:v0.9.4` |
+| **Jobs** | `osmdiffs-weekly`: Saturdays 08:45 UTC, 6 CPU / 8 GB, 250 GB MaxIOPS scratch, `ghcr.io/brawer/osmdiffs:v0.9.5` |
 
 Needs kube-shim v0.4.0 or later: env values (kube-shim#84), worker sizing
 (#85), `securityContext`/`mountPath` (#86), the provider's default-valued
