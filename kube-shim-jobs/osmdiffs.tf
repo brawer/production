@@ -51,7 +51,7 @@ resource "kubernetes_cron_job_v1" "osmdiffs" {
   }
 
   spec {
-    schedule = "20 08 * * 0" # 08:20 UTC every Sunday
+    schedule = "09 10 * * 2" # 10:09 UTC every Tuesday
 
     # Was applied suspended until the first run, started by hand as
     # osmdiffs' PRODUCTION.md asks, had succeeded (2026-11-07:
@@ -93,7 +93,7 @@ resource "kubernetes_cron_job_v1" "osmdiffs" {
 
               # Pinned, as PRODUCTION.md recommends: bump deliberately to a
               # release from https://github.com/brawer/osmdiffs/releases.
-              image = "ghcr.io/brawer/osmdiffs:v0.9.6"
+              image = "ghcr.io/brawer/osmdiffs:v0.9.7"
 
               # The image's ENTRYPOINT is the osmdiffs binary. $(RUN_ID) is
               # Kubernetes' env-var substitution in args (no shell needed).
@@ -176,7 +176,7 @@ resource "kubernetes_cron_job_v1" "osmdiffs" {
                     # PRODUCTION.md: peak ~172 GB, recommends 220-250 GB.
                     resources {
                       requests = {
-                        storage = "250Gi"
+                        storage = "300Gi"
                       }
                     }
                   }
