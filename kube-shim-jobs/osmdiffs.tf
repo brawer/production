@@ -51,7 +51,7 @@ resource "kubernetes_cron_job_v1" "osmdiffs" {
   }
 
   spec {
-    schedule = "00 06 * * 1" # 06:00 UTC every Monday
+    schedule = "30 16 * * 3" # 16:30 UTC every Wednesday
 
     # Was applied suspended until the first run, started by hand as
     # osmdiffs' PRODUCTION.md asks, had succeeded (2026-11-07:
@@ -93,7 +93,7 @@ resource "kubernetes_cron_job_v1" "osmdiffs" {
 
               # Pinned, as PRODUCTION.md recommends: bump deliberately to a
               # release from https://github.com/brawer/osmdiffs/releases.
-              image = "ghcr.io/brawer/osmdiffs:v0.9.9"
+              image = "ghcr.io/brawer/osmdiffs:v0.10.0"
 
               # The image's ENTRYPOINT is the osmdiffs binary. $(RUN_ID) is
               # Kubernetes' env-var substitution in args (no shell needed).
