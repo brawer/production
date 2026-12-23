@@ -245,6 +245,13 @@ resource "bunnynet_pullzone_edgerule" "canonical_redirect" {
       parameter2 = null
     }
   ]
+
+  # Bunny renumbers every rule of a zone when one is added, and ignores an
+  # attempt to set the priority back to 0 (the provider's default), so apply
+  # would fail forever after (seen in #82). Rule order doesn't matter here.
+  lifecycle {
+    ignore_changes = [priority]
+  }
 }
 
 # Content-hashed assets get a longer cache than the pull zone default. Their URL
@@ -290,6 +297,11 @@ resource "bunnynet_pullzone_edgerule" "immutable_assets" {
       parameter2 = null
     }
   ]
+
+  # See canonical_redirect.
+  lifecycle {
+    ignore_changes = [priority]
+  }
 }
 
 # History-API fallback for kind == "spa" sites: a client-routed path hit
@@ -346,6 +358,11 @@ resource "bunnynet_pullzone_edgerule" "spa_fallback" {
       parameter2 = null
     },
   ]
+
+  # See canonical_redirect.
+  lifecycle {
+    ignore_changes = [priority]
+  }
 }
 
 # A bare pull zone (b-cdn.net only, no custom hostname) fronting the project's
@@ -423,6 +440,11 @@ resource "bunnynet_pullzone_edgerule" "data_route" {
       parameter2 = null
     }
   ]
+
+  # See canonical_redirect.
+  lifecycle {
+    ignore_changes = [priority]
+  }
 }
 
 # Cache policy for /data/*, applied on the site zone so it reaches the client
@@ -471,6 +493,11 @@ resource "bunnynet_pullzone_edgerule" "data_immutable" {
       parameter2 = null
     },
   ]
+
+  # See canonical_redirect.
+  lifecycle {
+    ignore_changes = [priority]
+  }
 }
 
 # The manifest is not cached on the site zone at all (OverrideCacheTime 0):
@@ -512,4 +539,9 @@ resource "bunnynet_pullzone_edgerule" "data_manifest" {
       parameter2 = null
     }
   ]
+
+  # See canonical_redirect.
+  lifecycle {
+    ignore_changes = [priority]
+  }
 }
